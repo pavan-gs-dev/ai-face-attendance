@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Face Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='register.css') }}">
+    <script>
+        function showOption(value) {
+            document.getElementById('capture').style.display = value === 'capture' ? 'block' : 'none';
+            document.getElementById('upload').style.display = value === 'upload' ? 'block' : 'none';
+        }
+
+        function openCamera() {
+            const video = document.querySelector("video");
+            const canvas = document.querySelector("canvas");
+            const input = document.getElementById("captured_image");
+
+            navigator.mediaDevices.getUserMedia({ video: true }).then((stream) => {
+                video.srcObject = stream;
+                video.play();
+            });
+
+            document.getElementById("snap").addEventListener("click", () => {
+                const context = canvas.getContext("2d");
+                context.drawImage(video, 0, 0, canvas.width, canvas.height);
+                input.value = canvas.toDataURL();
+            });
+        }
+    </script>
+</head>
+<body onload="showOption('capture');openCamera();">
+<div class="container">
+    <h2>Register New User</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <label>Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Select Mode:</label><br>
+        <input type="radio" name="mode" value="capture" checked onclick="showOption('capture');openCamera();"> Capture via Webcam
+        <input type="radio" name="mode" value="upload" onclick="showOption('upload')"> Upload Image
+
+        <div id="capture">
+            <video width="320" height="240" autoplay></video><br>
+            <button type="button" id="snap">Capture 📸</button><br>
+            <canvas width="320" height="240" style="display:none;"></canvas>
+            <input type="hidden" name="captured_image" id="captured_image">
+        </div>
+
+        <div id="upload" style="display: none;">
+            <input type="file" name="image" accept="image/*">
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    {% if message %}
+        <p class="success">{{ message }}</p>
+    {% endif %}
+
+    <br><a href="{{ url_for('dashboard') }}">⬅ Back to Dashboard</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance - Face Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='attendance.css') }}">
+
+</head>
+<body>
+<div class="container">
+    <h2>Attendance Records</h2>
+
+    <div class="table-wrapper">
+        {{ tables[0]|safe }}
+    </div>
+
+    <br><a href="{{ url_for('dashboard') }}">⬅ Back to Dashboard</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registered Users</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+</head>
+<body>
+<div class="dashboard-container">
+    <h2>👥 Registered Users</h2>
+
+    <form method="POST" class="search-form">
+        <input type="text" name="search" placeholder="Search user..." value="{{ search_query }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <ul class="user-list">
+        {% for person in persons %}
+            <li>
+                <span>{{ person }}</span>
+                <a href="{{ url_for('delete_person', name=person) }}" class="delete-button">🗑️ Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <div style="text-align: center;">
+        <a class="nav-card" href="{{ url_for('dashboard') }}">⬅ Back to Dashboard</a>
+    </div>
+</div>
+</body>
+</html>

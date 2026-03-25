@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+<body>
+<div class="dashboard-container">
+    <h2>✨ Admin Dashboard</h2>
+
+    <div class="nav-cards">
+        <a class="nav-card" href="{{ url_for('register') }}">➕ Register New Person</a>
+        <a class="nav-card" href="{{ url_for('registered_users') }}">👥 Registered Users</a>
+        <a class="nav-card" href="{{ url_for('mark_attendance_api') }}">📸 Mark Attendance</a>
+        <a class="nav-card" href="{{ url_for('attendance') }}">📄 View Attendance</a>
+        <a class="nav-card" href="{{ url_for('settings') }}">⚙️ Settings</a>
+        <a class="nav-card logout" href="{{ url_for('logout') }}">🔒 Logout</a>
+    </div>
+</div>
+{% if login_flag == 'success' %}
+<script>
+    Swal.fire({
+        icon: 'success',
+        title: 'Welcome, Bhaaai !',
+        text: 'tum sahi ho bhai',
+        timer: 900,
+        showConfirmButton: false
+    });
+</script>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+</head>
+<body>
+    <div class="login-wrapper animate__animated animate__fadeInDown">
+        <div class="branding">
+            <h1>Admin Login 🔒</h1>
+        </div>
+        <div class="login-box">
+            <form method="POST">
+                <label>Username</label>
+                <input type="text" name="username" required>
+                <label>Password</label>
+                <input type="password" name="password" required>
+                <input type="submit" value="Login">
+            </form>
+        </div>
+    </div>
+
+    {% if message %}
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: 'gaandu ho kya?',
+            text: '{{ message }}',
+            confirmButtonColor: '#e74c3c'
+        });
+    </script>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,124 @@
+/* register.css */
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #d9e4f5, #e3f2fd);
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 35px 40px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    text-align: center;
+    color: #3748b3;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+input[type="text"],
+input[type="file"],
+input[type="radio"] {
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+input[type="text"],
+input[type="file"] {
+    padding: 10px;
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    transition: box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="file"]:focus {
+    box-shadow: 0 0 0 2px #90caf9;
+    outline: none;
+}
+
+input[type="radio"] {
+    margin-right: 6px;
+}
+
+#capture, #upload {
+    margin-top: 15px;
+    text-align: center;
+}
+
+video {
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    margin-bottom: 10px;
+}
+
+button[type="button"],
+button[type="submit"] {
+    background-color: #0288d1;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s ease;
+}
+
+button[type="button"]:hover,
+button[type="submit"]:hover {
+    background-color: #01579b;
+    transform: translateY(-2px);
+}
+
+button[type="button"]:active,
+button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+.success {
+    margin-top: 20px;
+    background-color: #c8e6c9;
+    padding: 12px;
+    border-radius: 6px;
+    color: #2e7d32;
+    text-align: center;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+a {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: #0077b6;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #023e8a;
+}

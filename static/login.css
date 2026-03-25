@@ -1,0 +1,109 @@
+/* Reset and base styles */
+body, h1, label, input {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', sans-serif;
+}
+
+/* Body & Centering */
+body {
+    background: linear-gradient(135deg, #f2f2f2, #d5e1e8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Login Wrapper - NO animation */
+.login-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Branding */
+.branding h1 {
+    font-size: 2.2rem;
+    color: #2f3e46;
+    margin-bottom: 10px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.branding p {
+    color: #6c757d;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+/* Login Box Styling */
+.login-box {
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Labels & Inputs */
+label {
+    display: block;
+    text-align: left;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #343a40;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    transition: box-shadow 0.2s ease-in-out;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    box-shadow: 0 0 0 2px #74c0fc;
+    outline: none;
+}
+
+/* Submit Button */
+input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #0077b6;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+input[type="submit"]:hover {
+    background-color: #023e8a;
+    transform: translateY(-1px);
+}
+
+input[type="submit"]:active {
+    background-color: #03045e;
+    transform: scale(0.97);
+}
+
+/* Removed animation styles entirely */
+
+/* Responsive Adjustments */
+@media screen and (max-width: 480px) {
+    .login-box {
+        padding: 20px 15px;
+    }
+
+    .branding h1 {
+        font-size: 1.8rem;
+    }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mark Attendance API</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='attendance.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>📸 Face Recognition via API - Mark Attendance</h2>
+        <div class="video-container" style="text-align:center;">
+            <video id="video" width="480" height="360" autoplay style="border:2px solid green; border-radius:10px;"></video><br>
+            <button id="captureBtn" style="margin-top:10px;">📷 Capture & Mark Attendance</button>
+        </div>
+        <canvas id="canvas" width="480" height="360" style="display:none;"></canvas>
+        <br><br>
+        <div style="text-align:center;">
+            <a href="{{ url_for('dashboard') }}" class="back-btn">⬅ Back to Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const statusText = document.getElementById("status");
+
+    async function startCamera() {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+    }
+
+    function captureAndSend() {
+        const context = canvas.getContext("2d");
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const imageData = canvas.toDataURL("image/jpeg");
+
+        fetch("/api/recognize", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ image: imageData })
+        })
+        .then(res => res.json())
+        .then(data => {
+            statusText.innerText = data.message;
+            statusText.style.color = data.status === "success" ? "green" : "red";
+        })
+        .catch(err => {
+            statusText.innerText = "❌ Could not send image for recognition";
+            statusText.style.color = "red";
+            console.error("Error sending image:", err);
+        });
+    }
+
+    startCamera();
+
+    setInterval(captureAndSend, 5000); // send frame every 5 seconds
+</script>
+
+</body>
+</html>

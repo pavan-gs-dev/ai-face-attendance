@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mark Attendance - Live</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='attendance.css') }}">
+    <style>
+        .video-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .video-container img {
+            border: 3px solid #4CAF50;
+            border-radius: 12px;
+            width: 80%;
+            max-width: 720px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            background: #2196F3;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📸 Live Face Recognition - Mark Attendance</h2>
+        <div class="video-container">
+            <img src="{{ url_for('video_feed') }}" alt="Live Video Feed">
+        </div>
+        <div style="text-align:center;">
+            <a href="{{ url_for('dashboard') }}" class="back-btn">⬅ Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

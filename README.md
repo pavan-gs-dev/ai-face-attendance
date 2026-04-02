@@ -99,4 +99,4 @@ Make sure you have a webcam connected for face detection and attendance marking.
 
 ## 👨‍💻 Author
 
-Developed by Pavan Kumar
+Developed by Pavan Kumar G S
